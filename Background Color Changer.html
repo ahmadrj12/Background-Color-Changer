@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Lighting Widget</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex items-center justify-center h-screen transition-colors duration-500" id="body">
+
+  <div class="text-center">
+    <h1 class="text-3xl font-bold mb-6">Mood Lighting</h1>
+    <button id="colorBtn" class="px-6 py-3 bg-black text-white rounded-2xl shadow-lg hover:scale-105 transition">
+      Change Mood
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      // Private color array (protected by closure)
+      const colors = ["lightblue", "lightgreen", "lightcoral", "lavender", "peachpuff"];
+
+      let index = 0;
+
+      const button = document.getElementById("colorBtn");
+      const body = document.getElementById("body");
+
+      button.addEventListener("click", function () {
+        body.style.backgroundColor = colors[index];
+        index = (index + 1) % colors.length; // loop back
+      });
+    })();
+  </script>
+
+</body>
+</html>
